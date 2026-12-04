@@ -88,7 +88,8 @@
       const targetEl = targetId ? document.getElementById(targetId) : null;
       const textToCopy = targetEl ? (targetEl.value || targetEl.textContent) : btn.getAttribute("data-copy");
       if (textToCopy) {
-        navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+        const text = textToCopy.trim();
+        const showCopied = () => {
           const original = btn.textContent;
           btn.textContent = "copied!";
           btn.style.background = "#8b5cf6";
@@ -98,9 +99,25 @@
             btn.style.background = "";
             btn.style.color = "";
           }, 2000);
-        }).catch(() => {
-          btn.textContent = "select text";
-        });
+        };
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+          ta.remove();
+          if (ok) showCopied();
+          else btn.textContent = "select text";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
       }
     });
   });
