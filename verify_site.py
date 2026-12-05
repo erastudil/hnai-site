@@ -173,7 +173,7 @@ def verify_visual_aesthetics(css_content: str):
 
 def verify_js_syntax():
     js_path = os.path.join(os.path.dirname(__file__), "main.js")
-    result = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
+    result = subprocess.run(["node", "--check", js_path], capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, f"Node syntax check failed on main.js:\n{result.stderr}"
     print("[OK] JavaScript syntax verified with node --check main.js.")
 

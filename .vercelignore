@@ -1,2 +1,8 @@
 # static deploy : ship site files only; rust link gate stays in git
 tools/
+
+# internal files: agent instructions, readme, and the verifier are not site content
+AGENTS.md
+README.md
+verify_site.py
+dadavol1/AGENTS.md
